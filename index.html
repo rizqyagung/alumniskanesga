@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni SMKN 1 Seyegan - Jurusan TKJ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header dengan Navigasi Sticky dan Animasi -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-lg">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://via.placeholder.com/50x50?text=SMKN1" alt="Logo" class="me-2 rounded-circle">
+                <span class="fw-bold">Alumni TKJ SMKN 1 Seyegan</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profil"><i class="fas fa-users"></i> Profil Alumni</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#berita"><i class="fas fa-newspaper"></i> Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#acara"><i class="fas fa-calendar"></i> Acara</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri"><i class="fas fa-images"></i> Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak"><i class="fas fa-envelope"></i> Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section dengan Parallax dan Video Background -->
+    <section id="home" class="hero parallax">
+        <video autoplay muted loop class="hero-video">
+            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4"> <!-- Ganti dengan video alumni -->
+        </video>
+        <div class="hero-overlay d-flex align-items-center justify-content-center text-white">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold animate-fade-in">Selamat Datang di Komunitas Alumni TKJ!</h1>
+                <p class="lead animate-slide-up">Terhubung, berkembang, dan berbagi pengalaman bersama para alumni Teknik Komputer dan Jaringan SMKN 1 Seyegan.</p>
+                <a href="#profil" class="btn btn-warning btn-lg mt-3 animate-bounce">Daftar Profil Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Alumni dengan Search/Filter -->
+    <section id="profil" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Profil Alumni</h2>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <input type="text" id="search" class="form-control" placeholder="Cari alumni berdasarkan nama">
+                </div>
+                <div class="col-md-6">
+                    <select id="filter" class="form-select">
+                        <option value="">Semua Angkatan</option>
+                        <option value="2025">2025</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row" id="profil-grid">
+                <!-- Kartu Profil akan diisi oleh JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita dengan Fetch API -->
+    <section id="berita" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Berita Terbaru</h2>
+            <div id="news-container" class="row">
+                <!-- Berita akan di-fetch dari API -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Acara dengan Kalender -->
+    <section id="acara" class="py-5 bg-secondary text-white">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Acara Mendatang</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card bg-dark text-white mb-3">
+                        <div class="card-body">
+                            <h5>Workshop Networking & Cybersecurity</h5>
+                            <p>Tanggal: 15 Oktober 2023 | Lokasi: Online via Zoom</p>
+                            <a href="#" class="btn btn-primary">Daftar</a>
+                        </div>
+                    </div>
+                    <!-- Tambah acara lain -->
+                </div>
+                <div class="col-md-4">
+                    <div id="calendar" class="bg-light p-3 rounded">
+                        <!-- Placeholder untuk kalender sederhana -->
+                        <h6>Kalender Acara</h6>
+                        <p>Integrasi dengan Google Calendar bisa ditambahkan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri dengan Modal -->
+    <section id="galeri" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Galeri Alumni</h2>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <img src="https://via.placeholder.com/300x200?text=Reuni+TKJ" alt="Reuni" class="img-fluid rounded gallery-img" data-bs-toggle="modal" data-bs-target="#galleryModal" data-src="https://via.placeholder.com/800x600?text=Reuni+TKJ">
+                </div>
+                <!-- Tambah gambar lain -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal untuk Galeri -->
+    <div class="modal fade" id="galleryModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img id="modal-img" src="" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kontak dengan Form -->
+    <section id="kontak" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Hubungi Kami</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <form id="contact-form">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="name" placeholder="Nama" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="message" rows="4" placeholder="Pesan" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.5!2d112.7!3d-7.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwNDgnMDAuMCJTIDExMsKwNDInMDAuMCJF!5e0!3m2!1sen!2sid!4v1630000000000!5m2!1sen!2sid" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 TKJ SMKN 1 SEYEGAN. Dibuat dengan ❤️ untuk komunitas.</p>
+            <div class="social-links">
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-linkedin fa-2x"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
